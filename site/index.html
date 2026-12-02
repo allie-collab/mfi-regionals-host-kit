@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MFI Regionals Host Kit</title>
+<meta name="description" content="Everything MFI regional host pastors need: the theme, creative and guides, sermon ideas and every regional date.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b0806">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="hearts-on-fire.webp" as="image">
+<link rel="preload" href="fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/oswald-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<noscript><link rel="stylesheet" href="noscript.css"></noscript>
+<script src="content.js" defer></script>
+<script src="app.js" defer></script>
+<script src="kit-data.js" defer></script>
+<script src="guides.js" defer></script>
+<script src="sermons.js" defer></script>
+<script src="map-points.js" defer></script>
+<script src="fire.js" defer></script>
+<script src="host-church.js" defer></script>
+</head>
+<body>
+<!-- Decorative filters: the vertical "burn" smear used on the giant background words. -->
+<svg class="fx-defs" aria-hidden="true" focusable="false" width="0" height="0">
+  <filter id="smear" x="-5%" y="-25%" width="110%" height="150%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.85 0.012" numOctaves="2" seed="7" result="streaks"/>
+    <feDisplacementMap in="SourceGraphic" in2="streaks" scale="16" xChannelSelector="R" yChannelSelector="G" result="smear"/>
+    <feGaussianBlur in="smear" stdDeviation="3.5 17" result="soft"/>
+    <feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="1" seed="2" result="grain"/>
+    <feComposite in="soft" in2="grain" operator="arithmetic" k1="0.45" k2="1.1" k3="0" k4="0"/>
+  </filter>
+  <filter id="smear-sm" x="-5%" y="-25%" width="110%" height="150%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.85 0.012" numOctaves="2" seed="7" result="streaks"/>
+    <feDisplacementMap in="SourceGraphic" in2="streaks" scale="7" xChannelSelector="R" yChannelSelector="G" result="smear"/>
+    <feGaussianBlur in="smear" stdDeviation="1.5 7" result="soft"/>
+    <feTurbulence type="fractalNoise" baseFrequency="2.2" numOctaves="1" seed="2" result="grain"/>
+    <feComposite in="soft" in2="grain" operator="arithmetic" k1="0.45" k2="1.1" k3="0" k4="0"/>
+  </filter>
+</svg>
+<a class="skip" href="#main">Skip to main content</a>
+
+<!-- Year, theme and other words are filled in from content.js by app.js. -->
+<header class="top">
+  <div class="top-inner">
+    <a class="mark" href="#top"><span class="logo">MFI</span> <span class="mark-text">Regionals <span id="mark-year"></span></span></a>
+    <a class="ask-link" href="mailto:allie@mfiglobal.org">Ask a question</a>
+  </div>
+  <nav aria-label="Sections">
+    <ul>
+      <li><a href="#resources">Resources</a></li>
+      <li><a href="#messages">Sermon ideas</a></li>
+      <li><a href="#regionals">Regionals</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" class="js-wait">
+  <noscript><p class="load-error">This page needs JavaScript turned on to show the host kit.</p></noscript>
+  <p class="load-error" id="load-error" hidden>Sorry, the host kit didn't load. Please refresh the page, or email us using "Ask a question" above.</p>
+
+  <section class="hero band-dark" id="top" aria-labelledby="hero-title">
+    <div class="poster">
+      <img class="poster-art" src="hearts-on-fire.webp" width="1672" height="941" alt="" fetchpriority="high">
+      <div class="visually-hidden">
+        <p id="hero-eyebrow">MFI Regionals · Host Kit</p>
+        <h1 id="hero-title">Host Kit</h1>
+      </div>
+    </div>
+    <div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker"></div></div>
+    <div class="hero-body">
+    <p class="lead" id="welcome-lead"></p>
+    <blockquote class="theme-verse" id="theme-verse" hidden><p id="verse-text"></p><cite id="verse-ref"></cite></blockquote>
+    <div id="welcome-body" class="prose"></div>
+    <p class="actions">
+      <a class="btn primary" href="#resources">Jump to resources</a>
+    </p>
+    </div>
+  </section>
+
+  <!-- Countdown and stats are worked out from content.js by fire.js. -->
+  <section id="countdown" class="countdown" aria-labelledby="countdown-title">
+    <p class="eyebrow" id="countdown-title">Regionals kick off in</p>
+    <div class="clock" id="clock"></div>
+    <p class="clock-note" id="clock-note"></p>
+    <ul class="stats" id="stats"></ul>
+  </section>
+
+  <section id="resources" aria-labelledby="resources-title">
+    <h2 id="resources-title">Resources</h2>
+    <p class="section-lead">Creative and guides for your regional. Read the guides right here, and build your own checklist and volunteer guide.</p>
+
+    <div class="group" id="creative">
+      <h3 class="group-title">Creative</h3>
+      <p class="section-lead">Videos, slides and graphics.</p>
+      <ul class="cards links" id="creative-list"></ul>
+    </div>
+
+    <div class="group" id="guides">
+      <h3 class="group-title">Guides and templates</h3>
+      <p class="section-lead">Plans, checklists and templates to make your regional your own.</p>
+      <ul class="cards links" id="guide-list"></ul>
+    </div>
+  </section>
+
+  <section id="messages" class="messages" aria-labelledby="messages-title">
+    <h2 id="messages-title">Sermon &amp; message ideas</h2>
+    <p class="section-lead" id="sermon-lead"></p>
+    <ul class="more-ideas" id="more-ideas"></ul>
+    <p class="messages-cta">Have a message idea you'd like to share? <a href="mailto:allie@mfiglobal.org">Send it our way</a></p>
+  </section>
+
+  <section id="verse" class="verse-band" aria-label="Theme verse">
+    <blockquote class="big-verse" id="big-verse"></blockquote>
+  </section>
+
+  <section id="regionals" aria-labelledby="regionals-title">
+    <h2 id="regionals-title">Regionals</h2>
+    <p class="section-lead">Every regional at a glance, in date order. Host churches marked TBA are still being confirmed.</p>
+    <div class="regionals-layout">
+    <div class="map-wrap" id="map">
+      <div class="map">
+        <img class="map-dots" src="us-dots.svg" width="960" height="560" alt="">
+        <svg class="map-pins" id="map-pins" viewBox="0 0 960 560" role="img" aria-label="Map showing the general area of each regional across the mainland US, Hawaii and Puerto Rico. The full list is below."></svg>
+        <div class="map-tip" id="map-tip" aria-hidden="true" hidden></div>
+      </div>
+      <p class="map-note">Dots show the general area of each regional, not the exact venue. Hover or tap one to see its dates.</p>
+      <details class="pin-us" id="pin-us">
+        <summary>Hosting a regional? Send us your church and city</summary>
+        <div class="pin-us-body">
+          <p>Let us know where your regional is happening so we can get it on the map.</p>
+          <label class="vf-wrap"><span class="vf-label">Your regional</span>
+            <select class="vf" id="pin-region"><option value="">Choose your regional</option></select></label>
+          <label class="vf-wrap"><span class="vf-label">Church name</span><input class="vf" id="pin-church" type="text" maxlength="120"></label>
+          <label class="vf-wrap"><span class="vf-label">City and state</span><input class="vf" id="pin-city" type="text" maxlength="120" placeholder="e.g. Boise, ID"></label>
+          <button class="btn primary" type="button" id="pin-send">Email it to Allie</button>
+          <p class="pin-us-note" id="pin-msg" role="status">This opens your email with everything filled in, ready to send to allie@mfiglobal.org.</p>
+        </div>
+      </details>
+    </div>
+    <ul class="regionals" id="regional-list"></ul>
+    </div>
+  </section>
+
+  <section id="ask" class="ask band-fire" aria-labelledby="ask-title">
+    <div class="burn burn-ask" aria-hidden="true"><span>Ask</span></div>
+    <h2 id="ask-title">Have a question?</h2>
+    <p>We're here to help you host well. Send us a note and we'll get back to you.</p>
+    <p><a class="btn primary" href="mailto:allie@mfiglobal.org">Email us a question</a></p>
+  </section>
+</main>
+
+<footer class="foot band-dark">
+  <p><span id="foot-name">MFI Regionals Host Kit</span> · <a href="mailto:allie@mfiglobal.org">Ask a question</a></p>
+</footer>
+</body>
+</html>

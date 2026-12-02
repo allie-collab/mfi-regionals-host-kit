@@ -48,7 +48,7 @@
     const email = String(K.contactEmail || "").trim();
     if (email) {
       const mailto = `mailto:${email}?subject=${encodeURIComponent(`MFI Regionals ${year} question`)}`;
-      document.querySelectorAll('a[href^="mailto:"]').forEach(a => a.setAttribute("href", mailto));
+      document.querySelectorAll('a[href^="mailto:"]:not([data-keep-mail])').forEach(a => a.setAttribute("href", mailto));
     }
 
     const w = K.welcome || {};
@@ -61,7 +61,8 @@
     }
 
     const drive = safeUrl(K.driveFolder);
-    $("drive-slot").replaceWith(drive
+    // Removed from the page (Dec 2026); only shows if the slot is added back.
+    if ($("drive-slot")) $("drive-slot").replaceWith(drive
       ? el("a", { class: "btn primary", href: drive, target: "_blank", rel: "noopener" }, "Open the shared Drive folder", newTab(""))
       : el("span", { class: "btn soon" }, "Shared Drive folder: coming soon"));
   });
@@ -104,7 +105,8 @@
       });
   });
 
-  section("songs", () => {
+  // Removed from this page; the section only builds if its markup is present.
+  if ($("song-list")) section("songs", () => {
     if (!list(K.songs).length) $("song-list").replaceWith(el("p", { class: "empty-note" }, "The song list is coming soon."));
     list(K.songs).forEach(s => {
       const title = s.title || "Song";
@@ -119,13 +121,16 @@
     });
   });
 
+  // Links inside the kit (a pop-up like "#guide-theme" or a page like "checklist.html") open in place.
+  const kitUrl = u => { const s = String(u || "").trim(); return /^(#[a-z0-9-]+|[a-z0-9-]+\.html)$/i.test(s) ? s : ""; };
   function linkCards(items, target) {
     if (!list(items).length) target.replaceWith(el("p", { class: "empty-note" }, "Coming soon."));
     list(items).forEach(item => {
-      const url = safeUrl(item.url), title = item.title || "Resource";
+      const inKit = kitUrl(item.url), url = inKit || safeUrl(item.url), title = item.title || "Resource";
       const inner = [el("strong", {}, title), el("span", {}, item.note || ""),
-        el("span", { class: "tag" }, url ? "Open in Drive" : "Coming soon")];
-      const box = url ? el("a", { href: url, target: "_blank", rel: "noopener" }, ...inner, newTab(""))
+        el("span", { class: "tag" }, url ? (item.action || (inKit ? "Open" : "Open in Drive")) : "Coming soon")];
+      const box = inKit ? el("a", { href: inKit }, ...inner)
+                : url ? el("a", { href: url, target: "_blank", rel: "noopener" }, ...inner, newTab(""))
                       : el("div", { class: "soon" }, ...inner);
       target.append(el("li", {}, box));
     });
@@ -133,7 +138,8 @@
   section("creative", () => linkCards(K.creative || K.media, $("creative-list")));
   section("guides", () => linkCards(K.guides, $("guide-list")));
 
-  section("inspiration", () => {
+  // Removed from this page; the section only builds if its markup is present.
+  if ($("skeleton")) section("inspiration", () => {
     const BONE_NAMES = { skull: "Skull", shoulders: "Shoulders", heart: "Heart", ribs: "Ribs", spine: "Spine",
       hands: "Hands", hip: "Hip", knees: "Knees", feet: "Feet" };
     // Each topic's id is its skeleton spot if it has one, otherwise its position in the list.
@@ -152,7 +158,7 @@
       const h = el("h3", headingProps || {}, c.title || "");
       box.replaceChildren(eyebrow ? el("p", { class: "eyebrow" }, eyebrow) : "", h, c.lead ? el("p", {}, c.lead) : "");
       const ideas = list(c.ideas), verses = list(c.verses);
-      if (ideas.length) box.append(
+      if (ideas.length) box.append(el("h4", {}, "Sermon ideas"),
         el("ul", { class: "ideas" }, ...ideas.map(it => {
           const [t, d] = Array.isArray(it) ? it : [String(it), ""];
           return el("li", {}, el("strong", {}, t || ""), el("span", {}, d || ""));

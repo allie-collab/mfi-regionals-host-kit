@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Volunteer Guide · MFI Regionals 2027</title>
+<meta name="description" content="Build your MFI regional volunteer guide.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b0806">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/oswald-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script src="content.js" defer></script>
+<script src="kit-data.js" defer></script>
+<script src="tool.js" defer></script>
+<script src="fire.js" defer></script>
+</head>
+<body data-kind="volunteer">
+<a class="skip" href="#main">Skip to main content</a>
+<header class="top">
+  <div class="top-inner">
+    <a class="mark" href="index.html"><span class="logo">MFI</span> <span class="mark-text">Regionals 2027</span></a>
+    <a class="ask-link" href="mailto:allie@mfiglobal.org?subject=MFI%20Regionals%202027%20question">Ask a question</a>
+  </div>
+  <nav aria-label="Sections">
+    <ul>
+      <li><a href="index.html#resources">Resources</a></li>
+      <li><a href="checklist.html">Host checklist</a></li>
+      <li><a href="volunteer.html" aria-current="page">Volunteer guide</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" class="tool-page">
+  <section class="tool-hero">
+    <a class="back-link" href="index.html#resources">← Back to the host kit</a>
+    <p class="eyebrow">Volunteer guide</p>
+    <h1>Your volunteer team</h1>
+    <p class="tool-lead">Adapted from the MFI Global Conference volunteer playbooks and sized for a regional. Create your guide, fill in your stations and details, then share it with your team leads.</p>
+  </section>
+
+  <section class="tool-main">
+    <div id="work" class="work" hidden></div>
+
+    <div id="start" class="start" hidden>
+      <form id="start-form" class="start-card" novalidate>
+        <h2 class="start-title">Build your volunteer guide</h2>
+        <p class="start-sub">Add your name and pick your regional. We’ll set you up with a ready-to-edit guide for your team.</p>
+        <label class="vf-wrap"><span class="vf-label">Your name</span><input id="f-name" class="vf" type="text" maxlength="80" autocomplete="name" required></label>
+        <label class="vf-wrap"><span class="vf-label">Your regional</span>
+          <select id="f-region" class="vf" required><option value="">Choose your regional</option></select></label>
+        <button id="f-go" class="btn primary" type="submit">Create my guide</button>
+        <p id="start-msg" class="start-msg" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <section id="log" class="tool-log" aria-labelledby="log-title">
+    <h2 id="log-title">Volunteer guides by regional</h2>
+    <p class="section-lead" id="log-count">Loading…</p>
+    <p class="section-lead" id="log-msg"></p>
+    <ul class="log-list" id="log-list"></ul>
+  </section>
+</main>
+
+<footer class="foot band-dark">
+  <p>MFI Regionals 2027 Host Kit · <a href="mailto:allie@mfiglobal.org?subject=MFI%20Regionals%202027%20question">Ask a question</a></p>
+</footer>
+</body>
+</html>

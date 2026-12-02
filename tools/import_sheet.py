@@ -13,7 +13,7 @@ import datetime, json, os, re, sys, tempfile
 from pathlib import Path
 from openpyxl import load_workbook
 
-OUT = Path(__file__).resolve().parent.parent / "content.js"
+OUT = Path(__file__).resolve().parent.parent / "site" / "content.js"
 DATE_COLUMNS = {"Start date", "End date"}     # the only columns where a date cell is expected
 
 # Required headers per tab (the import stops if one is missing). Every other column is optional.

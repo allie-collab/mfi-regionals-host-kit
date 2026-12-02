@@ -1,6 +1,5 @@
-# Netlify builds the site from this repo.
-# Only the files the page needs are copied into "dist" and published,
-# so README.md and tools/ stay private to the repo.
+# Netlify publishes the "site" folder as-is. There's no build step.
+# README.md and tools/ live outside it, so they stay private to this repo.
 [build]
-  command = "rm -rf dist && mkdir dist && cp -R _headers app.js content.js fonts index.html noscript.css styles.css dist/"
-  publish = "dist"
+  command = ""
+  publish = "site"

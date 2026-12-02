@@ -1,5 +1,10 @@
 # MFI Regionals 2027 Host Kit: "Hearts on Fire"
 
+> **Dec 2, 2026: the live site is Mel's version.** It's in `site/`, taken from Netlify deploy 6b0f192b, plus Allie's Nov 30 regional updates and a Southeast map dot.
+> Netlify publishes `site/` as-is (see `netlify.toml`). Mel's version adds `kit-data.js`, `guides.js`, `sermons.js`, the map, and checklist and volunteer pages that save to Firebase (project mfi-glc-2026).
+> **Much of the file list and update notes below describe the older build.** `tools/import_sheet.py` now writes to `site/content.js`, but it would overwrite Mel's guide links and Resources setup, so don't run it on the live site without checking first.
+
+
 One page where MFI regional host pastors get everything for 2027. It's read-only: nothing is submitted or stored. Sections, top to bottom:
 1. **Theme and vision**
 2. **Regionals:** a card for each regional
