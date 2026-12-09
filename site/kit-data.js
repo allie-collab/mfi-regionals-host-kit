@@ -94,11 +94,11 @@ window.KIT_GUIDES = {
     ]
   },
 
-  // While true, checklist.html shows the plan as a read-only preview under a "Coming soon" overlay.
-  // Set to false to open the checklist builder and its log.
-  checklistComingSoon: false,
+  // The host checklist is now a read-only sample pop-up (guides.js, #guide-checklist); the builder is retired.
+  // Kept true so tool.js never opens the old checklist builder.
+  checklistComingSoon: true,
 
-  // Host checklist: phases and their starting tasks (from the "02 - Host Checklist and Timeline" doc, Dec 9, 2026). Hosts can add, edit and remove tasks.
+  // Host checklist tasks for the sample pop-up (from the "02 - Host Checklist and Timeline" doc, Dec 9, 2026). Hosts can add, edit and remove tasks.
   checklist: [
     { key: "m9", title: "9 months out", tasks: [
       "Confirm your host church and dates, and let the MFI Office know",

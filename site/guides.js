@@ -1,5 +1,5 @@
-// Branded pop-ups for the Theme and Vision Guide and the sample schedules (content in kit-data.js).
-// Any link to "#guide-theme", "#guide-schedule-2" or "#guide-schedule-3" opens the matching pop-up,
+// Branded pop-ups for the Theme and Vision Guide, the sample schedules and the sample host checklist (content in kit-data.js).
+// Any link to "#guide-theme", "#guide-schedule-2", "#guide-schedule-3" or "#guide-checklist" opens the matching pop-up,
 // and opening the page with one of those in the address opens it straight away.
 (function () {
   const G = window.KIT_GUIDES;
@@ -45,7 +45,7 @@
       if (s.list) sec.append(el("ul", "guide-list", ...s.list.map(x => el("li", "", x))));
       body.append(sec);
     });
-    tools.replaceChildren(printBtn(), Object.assign(el("a", "btn primary", "Preview the host checklist"), { href: "checklist.html" }));
+    tools.replaceChildren(printBtn(), Object.assign(el("a", "btn primary", "See the host checklist"), { href: "#guide-checklist" }));
   }
 
   function schedule(len) {
@@ -85,10 +85,29 @@
     tools.replaceChildren(printBtn(), Object.assign(el("a", "btn primary", "See sermon ideas"), { href: "#messages" }));
   }
 
+  // Sample host checklist: read-only, to look over or print / save as PDF. Tasks live in kit-data.js (checklist).
+  function checklist() {
+    body.replaceChildren(
+      el("div", "guide-banner"),
+      el("p", "eyebrow", "MFI Regionals 2027 · Host Checklist and Timeline"),
+      Object.assign(el("h2", "guide-title", "Your nine-month plan"), { id: "guide-title" }),
+      el("p", "guide-lead", "A sample checklist for your regional, from nine months out to after your regional. Save it as a PDF, write a name next to each task, and check things off as you go.")
+    );
+    (G.checklist || []).forEach(P => {
+      const sec = el("section", "guide-sec",
+        el("h3", "", P.title),
+        el("ul", "guide-list cl-list", ...P.tasks.map(t => el("li", "", t, el("span", "cl-who", "Who: ")))));
+      if (P.note) sec.append(el("p", "guide-note", P.note));
+      body.append(sec);
+    });
+    tools.replaceChildren(printBtn(), Object.assign(el("a", "btn primary", "See the sample schedules"), { href: "#guide-schedule-2" }));
+  }
+
   function open(which) {
     if (which === "theme") theme();
     else if (which === "schedule-2") schedule(2);
     else if (which === "schedule-3") schedule(3);
+    else if (which === "checklist") checklist();
     else return false;
     dlg.classList.toggle("is-schedule", which !== "theme");
     if (!dlg.open) dlg.showModal();

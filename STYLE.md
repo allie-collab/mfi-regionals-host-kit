@@ -54,8 +54,8 @@ All fonts are stored in `site/fonts/`, so nothing loads from Google.
 | Small label/tag | `.tag`, `.chip`, `.badge` |
 | Empty state | `p.empty-note` ("…coming soon.") |
 | Placeholder for something not ready | the `soon-*` classes (stamp, overlay, ember shimmer) |
-| Pop-up guide | `guides.js` dialogs (`.guide-*`). Content lives in `kit-data.js`. |
-| Tool page (checklist, volunteer guide) | `checklist.html` / `volunteer.html` with `tool.js` and the `.tool-*`, `.work-*`, `.phase*`, `.tasks`, `.ring`, `.log-*` classes |
+| Pop-up guide | `guides.js` dialogs (`.guide-*`), each with a "Print or save as PDF" button. The theme guide, the sample schedules and the sample host checklist (`#guide-checklist`) all use it. Content lives in `kit-data.js`. |
+| Tool page (volunteer guide) | `volunteer.html` with `tool.js` (the checklist builder is retired, and `checklist.html` now redirects to the pop-up) and the `.tool-*`, `.work-*`, `.phase*`, `.tasks`, `.ring`, `.log-*` classes |
 | Form field | `.vf-wrap` > `.vf-label` + `.vf` |
 
 ## Motion and effects
@@ -74,11 +74,11 @@ All fonts are stored in `site/fonts/`, so nothing loads from Google.
 | Content | File |
 |---|---|
 | Theme words, regionals, songs, Creative and Guides cards, contact email | `site/content.js` |
-| Guide pop-ups, schedules, sermon ideas, **host checklist tasks**, volunteer guide, `checklistComingSoon` switch | `site/kit-data.js` |
+| Guide pop-ups, schedules, sermon ideas, **host checklist tasks** (shown in the sample pop-up), volunteer guide | `site/kit-data.js` |
 | Map dot positions | `site/map-points.js` |
 
 ## Rules that always apply
 - No private info on the site: no phone numbers, street addresses or attendee lists.
 - No Sun City branding or data.
 - The site is marked `noindex`, so search engines don't list it. Keep it that way.
-- Saved data (checklists, volunteer guides) goes to Firebase project `mfi-glc-2026` via `tool.js`. Don't add other outside services without asking Allie. If you do, the `_headers` security policy has to list them.
+- Saved data (volunteer guides) goes to Firebase project `mfi-glc-2026` via `tool.js`. Don't add other outside services without asking Allie. If you do, the `_headers` security policy has to list them.
