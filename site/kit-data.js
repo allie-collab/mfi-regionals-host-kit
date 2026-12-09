@@ -94,47 +94,39 @@ window.KIT_GUIDES = {
     ]
   },
 
-  // While true, checklist.html shows the plan as a read-only preview under a "Coming soon" overlay.
-  // Set to false to open the checklist builder and its log.
+  // The host checklist is now a read-only sample pop-up (guides.js, #guide-checklist); the builder is retired.
+  // Kept true so tool.js never opens the old checklist builder.
   checklistComingSoon: true,
 
-  // Host checklist: phases and their starting tasks. Hosts can add, edit and remove tasks.
+  // Host checklist tasks for the sample pop-up (from the "02 - Host Checklist and Timeline" doc, Dec 9, 2026). Hosts can add, edit and remove tasks.
   checklist: [
-    { key: "m4", title: "4 months out", tasks: [
-      "Confirm your host church and dates, and let MFI USA know",
-      "Gather your regional leadership team and give each task on this list an owner",
-      "Read the Theme and Vision Guide together with your host pastor",
+    { key: "m9", title: "9 months out", tasks: [
+      "Confirm your host church and dates, and let the MFI Office know",
       "Build your budget using the example budget tools in the host kit",
-      "Invite your speakers"
+      "Invite your speakers (send outside speaker suggestions to the MFI Office for approval)"
     ] },
-    { key: "m3", title: "3 months out", tasks: [
-      "Set up registration, and decide how you’ll send the registration data to MFI USA",
-      "Get the media, graphics and booklets you need from the MFI Regional Web App",
+    { key: "m6", title: "6 months out", tasks: [
+      "Set up registration",
       "Start inviting pastors and leaders in your region",
-      "Book your worship team",
-      "Plan your meals, including the New Member Lunch"
+      "Plan your meals",
+      "Draft your schedule and agenda (see the Sample Schedules), and send it to the MFI Office"
     ] },
     { key: "m2", title: "2 months out", tasks: [
-      "Draft your schedule and agenda (see the Sample Schedules)",
-      "Recruit volunteers (see the Volunteer Guide)",
+      "Schedule staff and volunteers (see the Volunteer Guide)",
+      "Send individual invite texts to all pastors in your region",
       "Confirm speaker travel and lodging, per your budget",
-      "Book catering"
+      "Book catering (if needed)",
+      "Schedule worship teams"
     ] },
     { key: "m1", title: "1 month out", tasks: [
-      "Finalize the agenda with your speakers, worship team and host church",
-      "Give every volunteer a role and a team lead",
-      "Receive booklets from MFI USA",
-      "Send a reminder to everyone who has registered"
-    ] },
-    { key: "wk", title: "Week of", tasks: [
-      "Give your caterer a final headcount",
-      "Walk the rooms and test sound, slides and video",
-      "Brief your volunteers, and pray together with your team"
+      "Finalize the agenda with your speakers, worship team and host church, and send an update to the MFI Office",
+      "Text any pastors in your region who are not registered",
+      "Print conference material and signage",
+      "Send a reminder to everyone who has registered",
+      "Confirm that you’ve received other conference materials from the MFI Office"
     ] },
     { key: "after", title: "After your regional", tasks: [
-      "Send your registration and attendance data to MFI USA",
-      "Thank your speakers, host church and volunteers",
-      "Close out your budget"
+      "Send your registration and attendance data to the MFI Office"
     ], note: "No need to send a feedback survey. MFI sends it to your attendees for you." }
   ],
 

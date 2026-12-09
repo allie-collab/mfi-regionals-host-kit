@@ -388,9 +388,9 @@ window.KIT = {
     },
     {
       "title": "Host checklist and timeline",
-      "note": "Build your regional's four-month plan and track it here",
-      "url": "checklist.html",
-      "action": "Coming soon · Preview"
+      "note": "A sample nine-month plan to look over or save as a PDF",
+      "url": "#guide-checklist",
+      "action": "View checklist"
     },
     {
       "title": "Sample schedule, 2-day",
