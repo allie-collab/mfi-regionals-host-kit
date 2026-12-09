@@ -30,6 +30,23 @@ window.KIT_GUIDES = {
   },
 
   // Sample schedules: [time, what, detail]  (re-pulled Dec 1, 2026; the "Who" column is left out on purpose)
+  // Ingredients for a Great Regional (Danny's doc, Dec 1, worded for hosts). Shown in the #guide-ingredients pop-up.
+  ingredients: {
+    label: "MFI Regionals 2027 · Ingredients",
+    title: "Ingredients for a great regional",
+    lead: "Eight things that make a regional great. Use them as you plan your schedule, choose your speakers and build your team.",
+    items: [
+      ["Spirit-filled atmosphere with intentional personal ministry", ["Every pastor is prayed for, not just preached to.", "Build time for it into your schedule!"]],
+      ["Operate in the prophetic", ["This is our heritage."]],
+      ["Preach the Word", ["We're a biblically formed movement.", "Think about a variety of voices: men and women, younger and older.", "Fill in gaps with emcees, prophetic ministry, worship and more."]],
+      ["Give them leadership practicals they can use in their church", ["Pastors told us they wanted more of this.", "Try panels, breakout sessions and special sessions. Don't just preach and preach and preach."]],
+      ["Make ample room for connection and community", ["Pastors told us they wanted more of this.", "Let your schedule breathe!"]],
+      ["Intentionally invite every church to bring their team", ["Some of the best moments come from teams getting ministered to.", "Design breakout and preaching sessions for teams."]],
+      ["Make room for joy, fun and laughter", ["Think of a session built just for fun.", "One regional had their youth pastor lead games that had everyone laughing."]],
+      ["Focus on connecting new pastors", ["Take pictures.", "Honor them.", "Set aside special times for connection."]]
+    ]
+  },
+
   schedules: {
     pillars: [
       ["Information", "Gives pastors what they need to know: vision, updates and practical tools."],
