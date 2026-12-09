@@ -30,6 +30,40 @@ window.KIT_GUIDES = {
   },
 
   // Sample schedules: [time, what, detail]  (re-pulled Dec 1, 2026; the "Who" column is left out on purpose)
+  // Ingredients for a Great Regional (Danny's doc, Dec 1, worded for hosts). Shown in the #guide-ingredients pop-up.
+  // Each item: [heading, short paragraph, "Try this" tip or ""].
+  ingredients: {
+    label: "MFI Regionals 2027 · Ingredients",
+    title: "Ingredients for a great regional",
+    lead: "As you plan your regional, keep these eight ingredients in mind. They come from what we've seen work, and from what pastors have told us they need.",
+    items: [
+      ["A Spirit-filled atmosphere with personal ministry",
+        "Every pastor who walks in should be prayed for, not just preached to. Personal ministry doesn't happen by accident, so plan for it.",
+        "Build dedicated ministry time into your schedule."],
+      ["Operate in the prophetic",
+        "The prophetic is part of our heritage as a movement. Make room for it at your regional.",
+        ""],
+      ["Preach the Word",
+        "We're a biblically formed movement, so the Word belongs at the center. Think about a variety of voices: men and women, younger and older.",
+        "Fill in the gaps with emcees, prophetic ministry and worship."],
+      ["Give them leadership practicals",
+        "Pastors told us they wanted more of this: tools they can take home and use in their church.",
+        "Try panels, breakout sessions and special sessions."],
+      ["Make ample room for connection",
+        "Pastors told us they wanted more of this too. Let your schedule breathe, with real time for people to talk and build relationships.",
+        "Leave open time between sessions."],
+      ["Invite every church to bring their team",
+        "Some of the best moments come from teams getting ministered to together. Encourage every church to come with their team, not just their pastor.",
+        "Design breakout and preaching sessions just for teams."],
+      ["Make room for joy, fun and laughter",
+        "A regional should be fun. Laughter brings people together and gives everyone room to breathe.",
+        "Plan a session built just for fun. One regional had their youth pastor lead games that had everyone laughing."],
+      ["Focus on connecting new pastors",
+        "New pastors should leave feeling seen, honored and part of the family.",
+        "Take pictures, honor them, and set aside special times for them to connect."]
+    ]
+  },
+
   schedules: {
     pillars: [
       ["Information", "Gives pastors what they need to know: vision, updates and practical tools."],

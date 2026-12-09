@@ -1,5 +1,5 @@
-// Branded pop-ups for the Theme and Vision Guide, the sample schedules and the sample host checklist (content in kit-data.js).
-// Any link to "#guide-theme", "#guide-schedule-2", "#guide-schedule-3" or "#guide-checklist" opens the matching pop-up,
+// Branded pop-ups for the Theme and Vision Guide, the sample schedules, the sample host checklist and the ingredients guide (content in kit-data.js).
+// Any link to "#guide-theme", "#guide-schedule-2", "#guide-schedule-3", "#guide-checklist" or "#guide-ingredients" opens the matching pop-up,
 // and opening the page with one of those in the address opens it straight away.
 (function () {
   const G = window.KIT_GUIDES;
@@ -103,13 +103,32 @@
     tools.replaceChildren(printBtn(), Object.assign(el("a", "btn primary", "See the sample schedules"), { href: "#guide-schedule-2" }));
   }
 
+  // Ingredients for a great regional: eight numbered sections, each a short paragraph and a "Try this" tip.
+  function ingredients() {
+    const I = G.ingredients;
+    body.replaceChildren(
+      el("div", "guide-banner"),
+      el("p", "eyebrow", I.label),
+      Object.assign(el("h2", "guide-title", I.title), { id: "guide-title" }),
+      el("p", "guide-lead", I.lead)
+    );
+    I.items.forEach(([h, p, tip], i) => {
+      const sec = el("section", "guide-sec ing-sec",
+        el("span", "guide-num", String(i + 1).padStart(2, "0")), el("h3", "", h), el("p", "", p));
+      if (tip) sec.append(el("p", "ing-try", el("strong", "", "Try this"), tip));
+      body.append(sec);
+    });
+    tools.replaceChildren(printBtn(), Object.assign(el("a", "btn primary", "See the sample schedules"), { href: "#guide-schedule-2" }));
+  }
+
   function open(which) {
     if (which === "theme") theme();
     else if (which === "schedule-2") schedule(2);
     else if (which === "schedule-3") schedule(3);
     else if (which === "checklist") checklist();
+    else if (which === "ingredients" && G.ingredients) ingredients();
     else return false;
-    dlg.classList.toggle("is-schedule", which !== "theme");
+    dlg.classList.toggle("is-schedule", which !== "theme" && which !== "ingredients");
     if (!dlg.open) dlg.showModal();
     document.documentElement.classList.add("guide-open");
     dlg.scrollTop = 0;

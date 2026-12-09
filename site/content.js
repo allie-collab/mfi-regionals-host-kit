@@ -387,6 +387,12 @@ window.KIT = {
       "action": "Read the guide"
     },
     {
+      "title": "Ingredients for a great regional",
+      "note": "Eight things that make a regional great",
+      "url": "#guide-ingredients",
+      "action": "Read the ingredients"
+    },
+    {
       "title": "Host checklist and timeline",
       "note": "A sample nine-month plan to look over or save as a PDF",
       "url": "#guide-checklist",
