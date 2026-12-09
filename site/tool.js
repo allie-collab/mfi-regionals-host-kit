@@ -174,7 +174,7 @@
   if (ID) open(ID); else { start.hidden = false; }
   loadLog();
 
-  // Preview of the four-month plan behind a "Coming soon" overlay (see checklistComingSoon in kit-data.js).
+  // Preview of the plan behind a "Coming soon" overlay (see checklistComingSoon in kit-data.js).
   function comingSoon() {
     logBox.hidden = true;
     const plan = el("div", "soon-plan");
