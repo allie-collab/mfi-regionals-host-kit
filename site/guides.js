@@ -103,7 +103,7 @@
     tools.replaceChildren(printBtn(), Object.assign(el("a", "btn primary", "See the sample schedules"), { href: "#guide-schedule-2" }));
   }
 
-  // Ingredients for a great regional: eight numbered sections, like the theme guide.
+  // Ingredients for a great regional: eight numbered sections, each a short paragraph and a "Try this" tip.
   function ingredients() {
     const I = G.ingredients;
     body.replaceChildren(
@@ -112,10 +112,11 @@
       Object.assign(el("h2", "guide-title", I.title), { id: "guide-title" }),
       el("p", "guide-lead", I.lead)
     );
-    I.items.forEach(([h, notes], i) => {
-      body.append(el("section", "guide-sec",
-        el("span", "guide-num", String(i + 1).padStart(2, "0")), el("h3", "", h),
-        el("ul", "guide-list", ...notes.map(n => el("li", "", n)))));
+    I.items.forEach(([h, p, tip], i) => {
+      const sec = el("section", "guide-sec ing-sec",
+        el("span", "guide-num", String(i + 1).padStart(2, "0")), el("h3", "", h), el("p", "", p));
+      if (tip) sec.append(el("p", "ing-try", el("strong", "", "Try this"), tip));
+      body.append(sec);
     });
     tools.replaceChildren(printBtn(), Object.assign(el("a", "btn primary", "See the sample schedules"), { href: "#guide-schedule-2" }));
   }

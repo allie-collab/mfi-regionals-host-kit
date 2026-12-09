@@ -450,6 +450,10 @@ dialog.guide[open] { animation: guide-in .35s cubic-bezier(.2, .8, .2, 1); }
 .sch-who { color: var(--muted); font-size: .88rem; }
 @media (max-width: 640px) { .sch li { grid-template-columns: 5.6em 1fr; } }
 .guide-note { color: var(--muted); margin: 18px 0 8px; }
+/* Ingredients guide (guides.js): a short paragraph, then a "Try this" tip with a fire-orange rule. */
+.ing-try { margin-top: 12px; padding: 10px 0 10px 16px; border-left: 3px solid var(--fire); color: var(--ink); max-width: 62ch; }
+.ing-try strong { display: block; margin-bottom: 2px; color: var(--accent); font: 500 .72rem/1.4 var(--font-label); text-transform: uppercase; letter-spacing: .16em; }
+@media print { .ing-try { border-left-color: #000; } .ing-sec { break-inside: avoid; } }
 /* Sample host checklist (guides.js): empty boxes instead of diamonds, and a "Who:" line that only prints. */
 .cl-list li::before { left: 0; top: .32em; width: 14px; height: 14px; background: transparent; border: 2px solid var(--fire); transform: none; box-shadow: 0 0 8px rgba(255, 91, 31, .35); }
 .cl-who { display: none; }
