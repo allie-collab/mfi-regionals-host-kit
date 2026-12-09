@@ -54,7 +54,7 @@ All fonts are stored in `site/fonts/`, so nothing loads from Google.
 | Small label/tag | `.tag`, `.chip`, `.badge` |
 | Empty state | `p.empty-note` ("…coming soon.") |
 | Placeholder for something not ready | the `soon-*` classes (stamp, overlay, ember shimmer) |
-| Pop-up guide | `guides.js` dialogs (`.guide-*`), each with a "Print or save as PDF" button. The theme guide, the sample schedules and the sample host checklist (`#guide-checklist`) all use it. Content lives in `kit-data.js`. |
+| Pop-up guide | `guides.js` dialogs (`.guide-*`), each with a "Print or save as PDF" button. The theme guide, the ingredients guide (`#guide-ingredients`, short paragraphs with a "Try this" tip, `.ing-try`), the sample schedules and the sample host checklist (`#guide-checklist`) all use it. Content lives in `kit-data.js`. |
 | Tool page (volunteer guide) | `volunteer.html` with `tool.js` (the checklist builder is retired, and `checklist.html` now redirects to the pop-up) and the `.tool-*`, `.work-*`, `.phase*`, `.tasks`, `.ring`, `.log-*` classes |
 | Form field | `.vf-wrap` > `.vf-label` + `.vf` |
 
